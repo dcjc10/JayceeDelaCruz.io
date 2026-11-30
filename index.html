@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaycee Dela Cruz — Web Developer</title>
+<meta name="description" content="Portfolio of Jaycee Dela Cruz (dcjc10), a web developer building fast, accessible, hand-written interfaces for the browser.">
+<link rel="canonical" href="https://dcjc10.github.io/JayceeDelaCruz.io/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#170F12">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jaycee Dela Cruz">
+<meta property="og:title" content="Jaycee Dela Cruz — Web Developer">
+<meta property="og:description" content="Portfolio of Jaycee Dela Cruz (dcjc10), a web developer building fast, accessible, hand-written interfaces for the browser.">
+<meta property="og:url" content="https://dcjc10.github.io/JayceeDelaCruz.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Jaycee Dela Cruz — Web Developer">
+<meta name="twitter:description" content="Portfolio of Jaycee Dela Cruz (dcjc10), a web developer building fast, accessible, hand-written interfaces for the browser.">
+
+<!-- Tiny inline favicon: oxblood tile, verdigris serif "j". -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23170F12'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='21' fill='%237FC8BC' text-anchor='middle'%3Ej%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+
+<style>
+/* ============================================================
+   1. THEME — edit this block to re-theme the whole site.
+   ============================================================ */
+:root{
+  --canvas:  #170F12;   /* oxblood-black page */
+  --surface: #22161A;   /* raised tone (tags, focus fill) */
+  --text:    #F0E7DC;   /* bone body text  15.2:1 on canvas */
+  --muted:   #B09A9E;   /* dust rose-grey   6.6:1 on canvas */
+  --accent:  #7FC8BC;   /* verdigris teal   7.8:1 on canvas */
+  --line:    #4A3439;   /* hairline rules, decoration only */
+
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Modular-ish scale, ~1.25 with a display jump */
+  --t-xs:  .75rem;
+  --t-s:   .875rem;
+  --t-m:   1rem;
+  --t-l:   1.25rem;
+  --t-xl:  1.625rem;
+  --t-2xl: clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem);
+  --t-display: clamp(2.75rem, 2rem + 5.4vw, 6.5rem);
+
+  --measure: 60ch;
+  --rail: 4.5rem;
+  --pad-x: clamp(1.25rem, 4vw, 3rem);
+  --gap: clamp(1.5rem, 3.5vw, 3rem);
+  --section-pad: clamp(3.5rem, 8vw, 7rem);
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+}
+
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--text);
+  font-family:var(--font-mono);
+  font-size:var(--t-m);
+  line-height:1.7;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3,p,ul,ol,dl,dd,figure{ margin:0; }
+ul,ol{ padding:0; list-style:none; }
+
+a{
+  color:var(--text);
+  text-decoration:underline;
+  text-decoration-color:var(--line);
+  text-decoration-thickness:1px;
+  text-underline-offset:.22em;
+}
+a:hover{
+  color:var(--accent);
+  text-decoration-color:var(--accent);
+}
+
+/* Focus: outline (shape) + colour, never colour alone. */
+:where(a, button, summary):focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+  border-radius:1px;
+  text-decoration-color:var(--accent);
+}
+
+::selection{
+  background:var(--accent);
+  color:var(--canvas);
+}
+
+.wrap{
+  width:100%;
+  max-width:72rem;
+  margin-inline:auto;
+  padding-inline:var(--pad-x);
+}
+
+/* ============================================================
+   3. SKIP LINK
+   ============================================================ */
+.skip{
+  position:fixed;
+  top:.75rem;
+  left:.75rem;
+  z-index:10;
+  padding:.6rem .9rem;
+  background:var(--surface);
+  color:var(--text);
+  border:2px solid var(--accent);
+  text-decoration:none;
+  font-size:var(--t-s);
+  transform:translateY(-160%);
+}
+.skip:focus{
+  transform:translateY(0);
+}
+
+/* ============================================================
+   4. HEADER / NAV
+   ============================================================ */
+.site-header{
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:.5rem 1.5rem;
+  padding-block:1.1rem;
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:.6rem;
+  font-family:var(--font-display);
+  font-size:var(--t-l);
+  line-height:1.2;
+  color:var(--text);
+  text-decoration:none;
+}
+.brand:hover{ color:var(--accent); }
+.brand-handle{
+  font-family:var(--font-mono);
+  font-size:var(--t-xs);
+  color:var(--muted);
+}
+.nav{
+  margin-inline-start:auto;
+}
+.nav ul{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.25rem 1.35rem;
+}
+.nav a{
+  font-size:var(--t-s);
+  color:var(--muted);
+  text-decoration:none;
+}
+.nav a:hover,
+.nav a:focus-visible{
+  color:var(--accent);
+  text-decoration:underline;
+  text-underline-offset:.3em;
+}
+
+/* ============================================================
+   5. SECTION SHELL — ruled bands with a margin rail
+   ============================================================ */
+main{
+  display:block;
+}
+.section{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+  padding-block:var(--section-pad);
+  border-top:1px solid var(--line);
+  scroll-margin-top:1rem;
+}
+.section--hero{
+  border-top:0;
+  padding-top:clamp(2.5rem, 6vw, 5rem);
+}
+
+.gutter{
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  margin-bottom:1.5rem;
+}
+.gutter-num{
+  font-size:var(--t-xs);
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.gutter::after{
+  content:"";
+  flex:0 0 2.5rem;
+  border-top:1px solid var(--line);
+}
+
+@media (min-width:56rem){
+  .section{
+    grid-template-columns:var(--rail) minmax(0,1fr);
+    column-gap:clamp(1.5rem, 3vw, 3rem);
+  }
+  .gutter{
+    flex-direction:column;
+    align-items:flex-end;
+    gap:0;
+    margin:0;
+    padding-right:1rem;
+    border-right:1px solid var(--line);
+  }
+  .gutter::after{ display:none; }
+
+  /* Header and footer sit on the same text axis as the sections. */
+  .wrap.header-inner,
+  .wrap.footer-inner{
+    padding-inline-start:calc(var(--pad-x) + var(--rail) + clamp(1.5rem, 3vw, 3rem));
+  }
+}
+
+/* ============================================================
+   6. HERO
+   ============================================================ */
+.hero-name{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:var(--t-display);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  margin-bottom:clamp(1.25rem, 3vw, 2.25rem);
+}
+.h1-line{ display:inline; }
+
+.hero-lower{
+  position:relative;
+  display:grid;
+  gap:clamp(1.5rem, 4vw, 3rem);
+  border-top:1px solid var(--line);
+  padding-top:clamp(1.25rem, 2.5vw, 1.75rem);
+}
+.hero-lower::before{
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:0;
+  width:3.25rem;
+  border-top:2px solid var(--accent);
+}
+.hero-lede{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
+  line-height:1.35;
+  max-width:34ch;
+}
+
+.identity{
+  display:grid;
+  gap:.45rem;
+  font-size:var(--t-s);
+  align-self:end;
+}
+.identity-row{
+  display:grid;
+  grid-template-columns:4.25rem minmax(0,1fr);
+  gap:.75rem;
+  align-items:baseline;
+}
+.identity dt,
+.meta-row dt,
+.contact-row dt{
+  font-size:var(--t-xs);
+  color:var(--muted);
+}
+.identity dd,
+.meta-row dd,
+.contact-row dd{
+  overflow-wrap:anywhere;
+}
+.identity a{
+  text-decoration-color:var(--line);
+}
+
+@media (min-width:45rem){
+  .hero-lower{
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:end;
+  }
+  .identity{ justify-self:end; }
+}
+
+/* Two-line name where a single line would crowd the viewport. */
+@media (max-width:39.99rem){
+  .h1-line{ display:block; }
+}
+
+/* ============================================================
+   7. SECTION TITLES & COPY
+   ============================================================ */
+.section-title{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:var(--t-2xl);
+  line-height:1.15;
+  margin-bottom:clamp(1rem, 2.5vw, 1.5rem);
+}
+.section-note{
+  max-width:var(--measure);
+  font-size:var(--t-s);
+  color:var(--muted);
+  margin-bottom:clamp(1.5rem, 3vw, 2.25rem);
+}
+.prose p{
+  max-width:var(--measure);
+  margin-bottom:1.15rem;
+}
+.prose p:last-child{ margin-bottom:0; }
+
+/* Placeholder marker — every swap point is visually flagged. */
+.ph{
+  color:var(--accent);
+  font-size:.9em;
+  border-bottom:1px dotted var(--accent);
+}
+
+/* ============================================================
+   8. SELECTED WORK — ruled rows, no cards
+   ============================================================ */
+.work-list{
+  border-top:1px solid var(--line);
+}
+.work-item{
+  display:grid;
+  gap:.9rem;
+  padding-block:clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom:1px solid var(--line);
+}
+.work-title{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:var(--t-xl);
+  line-height:1.2;
+}
+.tag{
+  display:inline-block;
+  margin-left:.55rem;
+  padding:.05rem .4rem .1rem;
+  border:1px dashed var(--accent);
+  border-radius:2px;
+  color:var(--accent);
+  font-family:var(--font-mono);
+  font-size:.6875rem;
+  letter-spacing:.02em;
+  vertical-align:.15em;
+}
+.work-summary{
+  max-width:52ch;
+  margin-top:.55rem;
+  font-size:var(--t-s);
+  line-height:1.75;
+}
+.work-meta{
+  display:grid;
+  gap:.5rem;
+  font-size:var(--t-xs);
+}
+.meta-row{
+  display:grid;
+  grid-template-columns:3.25rem minmax(0,1fr);
+  gap:.75rem;
+  align-items:baseline;
+}
+.stack{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.15rem .5rem;
+}
+.stack li{ font-family:var(--font-mono); }
+.stack li:not(:last-child)::after{
+  content:"/";
+  color:var(--line);
+  margin-left:.5rem;
+}
+.work-link[aria-disabled="true"]{
+  color:var(--muted);
+  text-decoration-style:dotted;
+  text-decoration-color:var(--muted);
+  cursor:not-allowed;
+}
+
+@media (min-width:56rem){
+  .work-item{
+    grid-template-columns:minmax(0,1fr) 18.5rem;
+    column-gap:var(--gap);
+    align-items:start;
+  }
+}
+
+/* ============================================================
+   9. CONTACT
+   ============================================================ */
+.contact-lede{
+  max-width:var(--measure);
+  margin-bottom:clamp(1.5rem, 3vw, 2rem);
+  color:var(--muted);
+}
+.contact-list{
+  display:grid;
+  gap:.85rem;
+  border-top:1px solid var(--line);
+  padding-top:1.5rem;
+  max-width:44rem;
+}
+.contact-row{
+  display:grid;
+  grid-template-columns:5.5rem minmax(0,1fr);
+  gap:1rem;
+  align-items:baseline;
+  font-size:var(--t-s);
+}
+.contact-row .ph{
+  display:inline-block;
+  margin-inline-start:.4em;
+}
+
+@media (max-width:26rem){
+  .contact-row{
+    grid-template-columns:1fr;
+    gap:.15rem;
+  }
+}
+
+/* ============================================================
+   10. FOOTER
+   ============================================================ */
+.site-footer{
+  border-top:1px solid var(--line);
+  padding-block:2.5rem;
+  font-size:var(--t-xs);
+  color:var(--muted);
+}
+.footer-inner{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:.5rem 2rem;
+}
+.footer-note{
+  display:grid;
+  gap:.2rem;
+}
+.footer-top{
+  margin-inline-start:auto;
+}
+.footer-inner a{ color:var(--muted); }
+.footer-inner a:hover{ color:var(--accent); }
+
+/* ============================================================
+   11. MOTION — one orchestrated entrance, nothing else
+   ============================================================ */
+@keyframes rise{
+  from{ opacity:0; transform:translateY(14px); }
+  to{ opacity:1; transform:none; }
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .hero-name,
+  .hero-lower{
+    animation:rise .6s cubic-bezier(.22,.7,.3,1) both;
+  }
+  .hero-name{ animation-delay:.08s; }
+  .hero-lower{ animation-delay:.22s; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      Jaycee Dela Cruz
+      <span class="brand-handle">dcjc10</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+  <section class="section section--hero" aria-labelledby="hero-title">
+    <div class="gutter" aria-hidden="true">
+      <span class="gutter-num">01</span>
+    </div>
+    <div class="hero-body">
+      <h1 id="hero-title" class="hero-name"><span class="h1-line">Jaycee</span> <span class="h1-line">Dela Cruz</span></h1>
+      <div class="hero-lower">
+        <p class="hero-lede">I build web interfaces that stay fast, legible and maintainable long after the launch post has been forgotten.</p>
+        <dl class="identity">
+          <div class="identity-row">
+            <dt>github</dt>
+            <dd><a href="https://github.com/dcjc10">github.com/dcjc10</a></dd>
+          </div>
+          <div class="identity-row">
+            <dt>email</dt>
+            <dd><a href="mailto:you@example.com">you@example.com</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="gutter" aria-hidden="true">
+      <span class="gutter-num">02</span>
+    </div>
+    <div class="section-body">
+      <h2 id="work-title" class="section-title">Selected work</h2>
+      <p class="section-note">Three entries. The names, summaries, stacks and links are placeholders — each one is flagged in the source and in the text.</p>
+
+      <ol class="work-list">
+
+        <li class="work-item">
+          <!-- PLACEHOLDER: project name / summary / stack / link -->
+          <div class="work-main">
+            <h3 class="work-title">Atlas <span class="tag">placeholder</span></h3>
+            <p class="work-summary">PLACEHOLDER: replace with a real project — a public data dashboard that turns a city's open CSV dumps into something readable on a phone.</p>
+          </div>
+          <dl class="work-meta">
+            <div class="meta-row">
+              <dt>stack</dt>
+              <dd><ul class="stack"><li>Python</li><li>FastAPI</li><li>D3</li></ul></dd>
+            </div>
+            <div class="meta-row">
+              <dt>link</dt>
+              <dd><a class="work-link" href="#" aria-disabled="true">PLACEHOLDER: add the live URL</a></dd>
+            </div>
+          </dl>
+        </li>
+
+        <li class="work-item">
+          <!-- PLACEHOLDER: project name / summary / stack / link -->
+          <div class="work-main">
+            <h3 class="work-title">Ledgerline <span class="tag">placeholder</span></h3>
+            <p class="work-summary">PLACEHOLDER: replace with a real project — a small invoicing tool for a two-person studio that writes its PDFs without a server round-trip.</p>
+          </div>
+          <dl class="work-meta">
+            <div class="meta-row">
+              <dt>stack</dt>
+              <dd><ul class="stack"><li>Svelte</li><li>Node</li><li>SQLite</li></ul></dd>
+            </div>
+            <div class="meta-row">
+              <dt>link</dt>
+              <dd><a class="work-link" href="#" aria-disabled="true">PLACEHOLDER: add the live URL</a></dd>
+            </div>
+          </dl>
+        </li>
+
+        <li class="work-item">
+          <!-- PLACEHOLDER: project name / summary / stack / link -->
+          <div class="work-main">
+            <h3 class="work-title">Fieldnotes <span class="tag">placeholder</span></h3>
+            <p class="work-summary">PLACEHOLDER: replace with a real project — an offline-first notes app for field researchers that syncs when the signal comes back.</p>
+          </div>
+          <dl class="work-meta">
+            <div class="meta-row">
+              <dt>stack</dt>
+              <dd><ul class="stack"><li>TypeScript</li><li>React</li><li>IndexedDB</li></ul></dd>
+            </div>
+            <div class="meta-row">
+              <dt>link</dt>
+              <dd><a class="work-link" href="#" aria-disabled="true">PLACEHOLDER: add the live URL</a></dd>
+            </div>
+          </dl>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="gutter" aria-hidden="true">
+      <span class="gutter-num">03</span>
+    </div>
+    <div class="section-body">
+      <h2 id="about-title" class="section-title">About</h2>
+      <div class="prose">
+        <p>I work mostly in the browser: semantic HTML first, CSS for layout and motion, JavaScript only where it earns its place. <span class="ph">PLACEHOLDER</span>: replace with how you actually got here, in one or two sentences.</p>
+        <p>The rest of the time I read other people's source, keep a small set of components honest, and learn the parts of the platform that frameworks tend to hide. <span class="ph">PLACEHOLDER</span>: replace with a real interest, community or working habit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="gutter" aria-hidden="true">
+      <span class="gutter-num">04</span>
+    </div>
+    <div class="section-body">
+      <h2 id="contact-title" class="section-title">Contact</h2>
+      <p class="contact-lede">Email is the fastest route. I read everything and reply to most of it.</p>
+
+      <dl class="contact-list">
+        <div class="contact-row">
+          <dt>email</dt>
+          <dd><a href="mailto:you@example.com">you@example.com</a> <span class="ph">PLACEHOLDER</span></dd>
+        </div>
+        <div class="contact-row">
+          <dt>github</dt>
+          <dd><a href="https://github.com/dcjc10">https://github.com/dcjc10</a></dd>
+        </div>
+        <div class="contact-row">
+          <dt>linkedin</dt>
+          <dd><a href="https://www.linkedin.com/in/PLACEHOLDER">https://www.linkedin.com/in/PLACEHOLDER</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-note">
+      <p>&copy; <span id="year">2026</span> Jaycee Dela Cruz</p>
+      <p>This site is hand-written HTML, CSS and a little JavaScript — no framework, no build step.</p>
+    </div>
+    <p class="footer-top"><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // Footer year, with the static 2026 above as the no-JS fallback.
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  // Placeholder project links are announced as disabled; keep them from jumping.
+  var disabled = document.querySelectorAll('[aria-disabled="true"]');
+  Array.prototype.forEach.call(disabled, function (el) {
+    el.addEventListener("click", function (event) {
+      event.preventDefault();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
