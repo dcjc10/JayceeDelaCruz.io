@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jaycee Dela Cruz — Web Developer</title>
-<meta name="description" content="Portfolio of Jaycee Dela Cruz (dcjc10), a web developer building fast, accessible, hand-written interfaces for the browser.">
+<title>Jaycee Dela Cruz — Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Jaycee Dela Cruz (dcjc10), a full-stack TypeScript developer building React interfaces on typed, realtime backends.">
 <link rel="canonical" href="https://dcjc10.github.io/JayceeDelaCruz.io/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#170F12">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jaycee Dela Cruz">
-<meta property="og:title" content="Jaycee Dela Cruz — Web Developer">
-<meta property="og:description" content="Portfolio of Jaycee Dela Cruz (dcjc10), a web developer building fast, accessible, hand-written interfaces for the browser.">
+<meta property="og:title" content="Jaycee Dela Cruz — Full-Stack Developer">
+<meta property="og:description" content="Portfolio of Jaycee Dela Cruz (dcjc10), a full-stack TypeScript developer building React interfaces on typed, realtime backends.">
 <meta property="og:url" content="https://dcjc10.github.io/JayceeDelaCruz.io/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Jaycee Dela Cruz — Web Developer">
-<meta name="twitter:description" content="Portfolio of Jaycee Dela Cruz (dcjc10), a web developer building fast, accessible, hand-written interfaces for the browser.">
+<meta name="twitter:title" content="Jaycee Dela Cruz — Full-Stack Developer">
+<meta name="twitter:description" content="Portfolio of Jaycee Dela Cruz (dcjc10), a full-stack TypeScript developer building React interfaces on typed, realtime backends.">
 
 <!-- Tiny inline favicon: oxblood tile, verdigris serif "j". -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23170F12'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='21' fill='%237FC8BC' text-anchor='middle'%3Ej%3C/text%3E%3C/svg%3E">
@@ -339,7 +339,7 @@ main{
 }
 .prose p:last-child{ margin-bottom:0; }
 
-/* Placeholder marker — every swap point is visually flagged. */
+/* Swap-point marker — every swap point is visually flagged. */
 .ph{
   color:var(--accent);
   font-size:.9em;
@@ -404,18 +404,44 @@ main{
   color:var(--line);
   margin-left:.5rem;
 }
-.work-link[aria-disabled="true"]{
-  color:var(--muted);
-  text-decoration-style:dotted;
-  text-decoration-color:var(--muted);
-  cursor:not-allowed;
-}
 
 @media (min-width:56rem){
   .work-item{
     grid-template-columns:minmax(0,1fr) 18.5rem;
     column-gap:var(--gap);
     align-items:start;
+  }
+}
+
+/* ============================================================
+   8b. FEATURED ENTRY — full-width case study with demo media
+   ============================================================ */
+.work-item--featured{
+  grid-template-columns:minmax(0,1fr);
+}
+.work-media{
+  margin:1.25rem 0 0;
+  border:1px solid var(--line);
+}
+.work-media img{
+  display:block;
+  width:100%;
+  height:auto;
+  background:var(--surface);
+}
+.work-media figcaption{
+  padding:.6rem .8rem;
+  border-top:1px solid var(--line);
+  font-size:var(--t-xs);
+  color:var(--muted);
+}
+.work-unavailable{
+  color:var(--muted);
+}
+@media (min-width:56rem){
+  .work-item--featured .work-meta{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:var(--gap);
   }
 }
 
@@ -534,15 +560,19 @@ main{
     <div class="hero-body">
       <h1 id="hero-title" class="hero-name"><span class="h1-line">Jaycee</span> <span class="h1-line">Dela Cruz</span></h1>
       <div class="hero-lower">
-        <p class="hero-lede">I build web interfaces that stay fast, legible and maintainable long after the launch post has been forgotten.</p>
+        <p class="hero-lede">I build full-stack apps in TypeScript: a React front end, a typed realtime backend, and a stated reason for every number the product shows.</p>
         <dl class="identity">
           <div class="identity-row">
             <dt>github</dt>
             <dd><a href="https://github.com/dcjc10">github.com/dcjc10</a></dd>
           </div>
           <div class="identity-row">
+            <dt>school</dt>
+            <dd>Pampanga State University</dd>
+          </div>
+          <div class="identity-row">
             <dt>email</dt>
-            <dd><a href="mailto:you@example.com">you@example.com</a></dd>
+            <dd><a href="mailto:you@example.com">you@example.com</a> <span class="ph">PLACEHOLDER</span></dd>
           </div>
         </dl>
       </div>
@@ -555,63 +585,61 @@ main{
     </div>
     <div class="section-body">
       <h2 id="work-title" class="section-title">Selected work</h2>
-      <p class="section-note">Three entries. The names, summaries, stacks and links are placeholders — each one is flagged in the source and in the text.</p>
+      <p class="section-note">Two entries, both real. The first is my thesis; the second is the page you are on.</p>
 
       <ol class="work-list">
 
-        <li class="work-item">
-          <!-- PLACEHOLDER: project name / summary / stack / link -->
+        <li class="work-item work-item--featured">
           <div class="work-main">
-            <h3 class="work-title">Atlas <span class="tag">placeholder</span></h3>
-            <p class="work-summary">PLACEHOLDER: replace with a real project — a public data dashboard that turns a city's open CSV dumps into something readable on a phone.</p>
+            <h3 class="work-title">CapMatch <span class="tag">thesis · featured</span></h3>
+            <p class="work-summary">A three-role platform that matches capstone groups to faculty advisers. Students build a skill profile and form a group; the backend scores every available adviser on a transparent blend of skill similarity, GPA fit and remaining capacity, then shows the breakdown so a recommendation can be argued with. Advisers get a queue with enough context to accept or decline; admins get analytics, bulk re-matching and year-end PDF reports. 16 tables, 38 indexes, 23 backend modules, 16 integration tests.</p>
+
+            <figure class="work-media">
+              <img src="assets/capmatch-poster.jpg" width="1280" height="800" loading="lazy" alt="The CapMatch landing page: a small cap-and-gown mascot above the headline &quot;Find the right adviser, intelligently&quot;, with a skills-based matching pitch and a Get started button.">
+              <figcaption>The live app — sign in, build a skill profile, and see scored adviser matches.</figcaption>
+            </figure>
           </div>
           <dl class="work-meta">
             <div class="meta-row">
               <dt>stack</dt>
-              <dd><ul class="stack"><li>Python</li><li>FastAPI</li><li>D3</li></ul></dd>
+              <dd><ul class="stack"><li>TypeScript</li><li>React 19</li><li>TanStack Router</li><li>Convex</li><li>Clerk</li><li>Tailwind</li><li>Vitest</li></ul></dd>
             </div>
             <div class="meta-row">
-              <dt>link</dt>
-              <dd><a class="work-link" href="#" aria-disabled="true">PLACEHOLDER: add the live URL</a></dd>
+              <dt>live</dt>
+              <dd><a class="work-link" href="https://capmatch-self.vercel.app">capmatch-self.vercel.app</a></dd>
+            </div>
+            <div class="meta-row">
+              <dt>source</dt>
+              <dd><span class="work-unavailable">private thesis repo · walkthrough on request</span></dd>
             </div>
           </dl>
         </li>
 
         <li class="work-item">
-          <!-- PLACEHOLDER: project name / summary / stack / link -->
           <div class="work-main">
-            <h3 class="work-title">Ledgerline <span class="tag">placeholder</span></h3>
-            <p class="work-summary">PLACEHOLDER: replace with a real project — a small invoicing tool for a two-person studio that writes its PDFs without a server round-trip.</p>
+            <h3 class="work-title">This site</h3>
+            <p class="work-summary">The page you are reading: one hand-written HTML file with inline CSS and about fifteen lines of JavaScript. No framework, no build step, no tracking. Semantic landmarks, a skip link, 15:1 body contrast, a reduced-motion path, and a layout that holds at narrow widths.</p>
           </div>
           <dl class="work-meta">
             <div class="meta-row">
               <dt>stack</dt>
-              <dd><ul class="stack"><li>Svelte</li><li>Node</li><li>SQLite</li></ul></dd>
+              <dd><ul class="stack"><li>HTML</li><li>CSS</li><li>Vanilla JS</li></ul></dd>
             </div>
             <div class="meta-row">
-              <dt>link</dt>
-              <dd><a class="work-link" href="#" aria-disabled="true">PLACEHOLDER: add the live URL</a></dd>
+              <dt>source</dt>
+              <dd><a class="work-link" href="https://github.com/dcjc10/JayceeDelaCruz.io">github.com/dcjc10/JayceeDelaCruz.io</a></dd>
             </div>
           </dl>
         </li>
 
+        <!-- Third slot, when it exists: the matcher extracted to a public package.
         <li class="work-item">
-          <!-- PLACEHOLDER: project name / summary / stack / link -->
           <div class="work-main">
-            <h3 class="work-title">Fieldnotes <span class="tag">placeholder</span></h3>
-            <p class="work-summary">PLACEHOLDER: replace with a real project — an offline-first notes app for field researchers that syncs when the signal comes back.</p>
+            <h3 class="work-title">capmatch-match</h3>
+            <p class="work-summary">The scoring core of CapMatch, extracted into a small, dependency-free TypeScript package with the weights documented and a static demo page.</p>
           </div>
-          <dl class="work-meta">
-            <div class="meta-row">
-              <dt>stack</dt>
-              <dd><ul class="stack"><li>TypeScript</li><li>React</li><li>IndexedDB</li></ul></dd>
-            </div>
-            <div class="meta-row">
-              <dt>link</dt>
-              <dd><a class="work-link" href="#" aria-disabled="true">PLACEHOLDER: add the live URL</a></dd>
-            </div>
-          </dl>
         </li>
+        -->
 
       </ol>
     </div>
@@ -624,8 +652,8 @@ main{
     <div class="section-body">
       <h2 id="about-title" class="section-title">About</h2>
       <div class="prose">
-        <p>I work mostly in the browser: semantic HTML first, CSS for layout and motion, JavaScript only where it earns its place. <span class="ph">PLACEHOLDER</span>: replace with how you actually got here, in one or two sentences.</p>
-        <p>The rest of the time I read other people's source, keep a small set of components honest, and learn the parts of the platform that frameworks tend to hide. <span class="ph">PLACEHOLDER</span>: replace with a real interest, community or working habit.</p>
+        <p>I studied Bachelor of Science in Information Technology at Pampanga State University, where my thesis became CapMatch. It started as a real problem in our department: capstone groups had no repeatable way to find an adviser, and advisers had no easy view of their own load. The thesis was building the boring, correct version of that.</p>
+        <p>I work in TypeScript end to end and care most about the unglamorous parts: permissions enforced in the data layer rather than hidden buttons, tests around the math, and screens that explain their own numbers. This site stays hand-written so I keep an honest grip on the platform under the frameworks.</p>
       </div>
     </div>
   </section>
@@ -636,20 +664,20 @@ main{
     </div>
     <div class="section-body">
       <h2 id="contact-title" class="section-title">Contact</h2>
-      <p class="contact-lede">Email is the fastest route. I read everything and reply to most of it.</p>
+      <p class="contact-lede">Best reached through GitHub — issues and messages there find me first. CapMatch is running if you want to try it, and I'm happy to walk through the source on a call.</p>
 
       <dl class="contact-list">
+        <div class="contact-row">
+          <dt>github</dt>
+          <dd><a href="https://github.com/dcjc10">github.com/dcjc10</a></dd>
+        </div>
         <div class="contact-row">
           <dt>email</dt>
           <dd><a href="mailto:you@example.com">you@example.com</a> <span class="ph">PLACEHOLDER</span></dd>
         </div>
         <div class="contact-row">
-          <dt>github</dt>
-          <dd><a href="https://github.com/dcjc10">https://github.com/dcjc10</a></dd>
-        </div>
-        <div class="contact-row">
-          <dt>linkedin</dt>
-          <dd><a href="https://www.linkedin.com/in/PLACEHOLDER">https://www.linkedin.com/in/PLACEHOLDER</a></dd>
+          <dt>capmatch</dt>
+          <dd><a href="https://capmatch-self.vercel.app">capmatch-self.vercel.app</a></dd>
         </div>
       </dl>
     </div>
@@ -674,14 +702,6 @@ main{
   // Footer year, with the static 2026 above as the no-JS fallback.
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
-
-  // Placeholder project links are announced as disabled; keep them from jumping.
-  var disabled = document.querySelectorAll('[aria-disabled="true"]');
-  Array.prototype.forEach.call(disabled, function (el) {
-    el.addEventListener("click", function (event) {
-      event.preventDefault();
-    });
-  });
 })();
 </script>
 
