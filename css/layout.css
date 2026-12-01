@@ -1,0 +1,83 @@
+/* ============================================================
+   layout.css — page shell, grid, measure, section rhythm
+   ============================================================ */
+@layer layout {
+
+  /* ---------- Container ------------------------------------ */
+  .container {
+    width: min(100% - (2 * var(--gutter)), var(--container));
+    margin-inline: auto;
+  }
+
+  /* ---------- Editorial grid ------------------------------- */
+  /* Mobile: one column. The rail appears at 64rem; the notes
+     column appears at 80rem. */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .rail-label {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-3);
+    padding-block-start: 0.35rem;
+  }
+  .content {
+    min-width: 0;
+  }
+  .notes {
+    min-width: 0;
+    display: none;
+  }
+  @media (min-width: 64rem) {
+    .grid {
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+      column-gap: var(--space-l);
+    }
+    .rail-label {
+      display: block;
+    }
+  }
+  @media (min-width: 80rem) {
+    .grid {
+      grid-template-columns: var(--rail) minmax(0, 1fr) var(--notes);
+    }
+    .notes {
+      display: block;
+    }
+  }
+
+  /* ---------- Section rhythm ------------------------------- */
+  .section {
+    padding-block: var(--section-pad);
+    border-block-start: var(--hair);
+    scroll-margin-top: var(--space-m);
+  }
+  .section--hero {
+    border-block-start: 0;
+    padding-block-start: var(--space-2xl);
+  }
+  :where([id]) {
+    scroll-margin-top: var(--space-m);
+  }
+  .measure {
+    max-width: var(--measure);
+  }
+
+  /* ---------- Header / footer alignment -------------------- */
+  /* The header and footer sit outside the editorial .grid, so at
+     64rem+ their content is offset by the rail width plus the grid
+     gap. This keeps their text on the same vertical axis as
+     section content without duplicating the grid structure. */
+  @media (min-width: 64rem) {
+    .site-header .container,
+    .site-footer .container {
+      padding-inline-start: calc(var(--rail) + var(--space-l));
+    }
+  }
+}

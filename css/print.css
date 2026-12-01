@@ -1,0 +1,47 @@
+/* ============================================================
+   print.css — paper output
+   ============================================================ */
+@layer print {
+  @media print {
+
+    /* Reveals are a screen behaviour; paper must never be blank. */
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    * {
+      background: transparent !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+    html,
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    body,
+    body * {
+      color: #000 !important;
+    }
+    .skip,
+    .nav,
+    .to-top,
+    .project-notes summary {
+      display: none !important;
+    }
+    a {
+      text-decoration: underline;
+    }
+    a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-size: 0.75em;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+    .project-card,
+    .timeline-entry {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+  }
+}

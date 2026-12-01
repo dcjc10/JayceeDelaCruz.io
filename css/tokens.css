@@ -1,0 +1,97 @@
+/* ============================================================
+   tokens.css — design tokens
+   Single source of truth for colour, type, space and motion.
+   The cascade layer order is declared here, once, before any
+   other stylesheet in the system loads.
+   ============================================================ */
+@layer tokens, base, layout, components, print;
+:root {
+  color-scheme: dark;
+
+  /* ---------- Surfaces ------------------------------------- */
+  --canvas: #0B0C0F;          /* page ground                  */
+  --surface: #14161A;         /* raised surfaces, cards       */
+  --surface-raised: #1C1F25;  /* chips, nested panels         */
+  --surface-hover: #121620;   /* hover wash                   */
+
+  /* ---------- Ink ------------------------------------------ */
+  --text: #E9EAEC;            /* primary copy, 16.25:1        */
+  --text-2: #9AA1AC;          /* secondary, 7.51:1            */
+  --text-3: #7E8590;          /* meta / tertiary, 5.26:1      */
+
+  /* ---------- Accents -------------------------------------- */
+  --accent: #4C8DFF;          /* structural blue, 6.11:1      */
+  --accent-hi: #7FB2FF;       /* accent TEXT and focus, 9.05:1 */
+  --violet: #A78BFA;          /* secondary accent, 7.19:1     */
+  --on-accent: #0B0C0F;       /* ink on any accent fill       */
+  --focus: #7FB2FF;
+
+  /* ---------- Lines ---------------------------------------- */
+  /* --line is decorative only. It must never be the sole
+     boundary of a focusable control; use --line-strong. */
+  --line: #262A31;            /* hairlines, 1.36:1            */
+  --line-strong: #6B7482;     /* control borders, 3.49:1      */
+
+  /* ---------- Type families -------------------------------- */
+  --font-display: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ---------- Type scale ----------------------------------- */
+  --text-display: clamp(2.75rem, 1.4rem + 5.4vw, 6rem);
+  --text-h1: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  --text-h2: clamp(1.5rem, 1.25rem + 1.25vw, 2.25rem);
+  --text-h3: clamp(1.1875rem, 1.1rem + 0.45vw, 1.5rem);
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-small: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
+  --text-label: 0.75rem;      /* fixed floor — never smaller  */
+  --lh-display: 0.94;
+  --lh-heading: 1.06;
+  --lh-body: 1.65;
+  --lh-label: 1.35;
+  --tracking-display: -0.02em;
+  --tracking-label: 0.08em;
+  --tracking-mono: 0.01em;
+
+  /* ---------- Space (4px base) ----------------------------- */
+  --space-3xs: .25rem;
+  --space-2xs: .5rem;
+  --space-xs: .75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6rem;
+  --space-4xl: 8rem;
+
+  /* ---------- Layout --------------------------------------- */
+  --measure: 68ch;
+  --container: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --rail: 4.5rem;
+  --notes: 12rem;
+  --section-pad: clamp(4rem, 9vw, 8rem);
+
+  /* ---------- Borders -------------------------------------- */
+  --hair: 1px solid var(--line);
+  --hair-strong: 1px solid var(--line-strong);
+  --rule-accent: 1px solid var(--accent);
+  --radius: 0;
+  --radius-sm: 2px;
+
+  /* ---------- Motion --------------------------------------- */
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-4: 700ms;
+  --ease-out: cubic-bezier(.22,.61,.36,1);
+  --ease-inout: cubic-bezier(.4,0,.2,1);
+
+  /* ---------- Stacking ------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-header: 100;
+  --z-skip: 200;
+  --z-overlay: 300;
+}

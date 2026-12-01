@@ -1,0 +1,5 @@
+# Crawl policy for the portfolio of Jaycee Dela Cruz
+User-agent: *
+Allow: /
+
+Sitemap: https://dcjc10.github.io/JayceeDelaCruz.io/sitemap.xml

@@ -1,0 +1,539 @@
+/* ============================================================
+   components.css — named interface components
+   Markup in Phase 2 uses these class names verbatim.
+   ============================================================ */
+@layer components {
+
+  /* ---------- Skip link ------------------------------------ */
+  .skip {
+    position: fixed;
+    top: var(--space-2xs);
+    left: var(--space-2xs);
+    z-index: var(--z-skip);
+    padding: var(--space-2xs) var(--space-xs);
+    background-color: var(--surface-raised);
+    color: var(--text);
+    border: 2px solid var(--accent-hi);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    text-decoration: none;
+    transform: translateY(-200%);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .skip:focus {
+    transform: translateY(0);
+  }
+
+  /* ---------- Header --------------------------------------- */
+  .site-header {
+    position: relative;
+    z-index: var(--z-header);
+    border-block-end: var(--hair);
+  }
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-m);
+    padding-block: var(--space-s);
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: var(--lh-heading);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand-handle {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-3);
+  }
+  .nav {
+    margin-inline-start: auto;
+  }
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem var(--space-m);
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    color: var(--text-2);
+    text-decoration: none;
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--accent-hi);
+  }
+  .nav-link[aria-current="location"] {
+    color: var(--accent-hi);
+  }
+  .nav-link[aria-current="location"]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.55rem;
+    height: 1px;
+    background-color: var(--accent);
+  }
+
+  /* ---------- Section head -------------------------------- */
+  .section-head {
+    display: grid;
+    gap: 0;
+    border-block-start: var(--hair);
+    padding-block-start: var(--space-s);
+    margin-block-end: var(--space-l);
+  }
+  .section-index {
+    display: block;
+    margin-block-end: var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .section-title {
+    margin-block-end: var(--space-xs);
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: var(--lh-heading);
+    letter-spacing: var(--tracking-display);
+  }
+  .section-note {
+    max-width: var(--measure);
+    font-size: var(--text-small);
+    color: var(--text-2);
+  }
+
+  /* ---------- Spec rows ----------------------------------- */
+  .spec {
+    display: grid;
+    gap: 0;
+    border-block-start: var(--hair);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding-block: var(--space-xs);
+    border-block-end: var(--hair);
+  }
+  .spec-key {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: var(--tracking-mono);
+    text-transform: lowercase;
+    color: var(--text-3);
+  }
+  .spec-value {
+    font-size: var(--text-body);
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .spec--compact .spec-row {
+    padding-block: var(--space-2xs);
+  }
+  @media (min-width: 30rem) {
+    .spec-row {
+      grid-template-columns: 7rem minmax(0, 1fr);
+      gap: var(--space-s);
+      align-items: baseline;
+    }
+  }
+
+  /* ---------- Tags ---------------------------------------- */
+  /* Colour is never the only carrier: the tag text itself states
+     the context, and the border uses currentColor. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .tag--thesis {
+    color: var(--accent-hi);
+  }
+  .tag--coursework {
+    color: var(--text-2);
+  }
+  .tag--site {
+    color: var(--accent-hi);
+  }
+  .tag--studying {
+    color: var(--violet);
+  }
+
+  /* ---------- Skills ledger ------------------------------- */
+  .ledger {
+    display: grid;
+    gap: 0;
+  }
+  .ledger-group {
+    margin-block-start: var(--space-xl);
+  }
+  .ledger-title {
+    border-block-start: var(--hair);
+    padding-block-start: var(--space-2xs);
+    margin-block-end: var(--space-s);
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: var(--lh-heading);
+  }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    padding-block: var(--space-xs);
+    border-block-end: var(--hair);
+  }
+  .ledger-tool {
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    color: var(--text);
+  }
+  .ledger-evidence {
+    font-size: var(--text-small);
+    color: var(--text-2);
+  }
+  .ledger-proof {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    color: var(--accent-hi);
+    white-space: nowrap;
+  }
+  .ledger-legend {
+    display: grid;
+    gap: var(--space-2xs);
+    margin-block-start: var(--space-xl);
+    padding: var(--space-s);
+    border: var(--hair);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    color: var(--text-2);
+  }
+  @media (min-width: 30rem) {
+    .ledger-row {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: var(--space-s);
+      align-items: baseline;
+    }
+  }
+
+  /* ---------- Project cards ------------------------------- */
+  /* No images exist anywhere in this system. */
+  .project-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-block-start: var(--hair);
+  }
+
+  /* Two full-width entries read as editorial rows, not a card
+     grid. The optional modifier splits them at 64rem. */
+  @media (min-width: 64rem) {
+    .project-grid--two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-xl);
+    }
+  }
+  .project-card {
+    position: relative;
+    padding-block: var(--space-xl);
+    border-block-end: var(--hair);
+  }
+  .project-card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-block-end: var(--space-xs);
+  }
+  .project-index {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .project-status {
+    padding: 0.1rem 0.5rem;
+    border: 1px solid;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+  .project-status--progress {
+    color: var(--accent-hi);
+    border-color: var(--accent);
+  }
+  .project-status--complete {
+    color: var(--text-2);
+    border-color: var(--line-strong);
+  }
+  .project-status--prototype {
+    color: var(--text-3);
+    border-style: dashed;
+    border-color: var(--line-strong);
+  }
+  .project-title {
+    margin-block-end: var(--space-3xs);
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: var(--lh-heading);
+  }
+  .project-role {
+    margin-block-end: var(--space-s);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    color: var(--text-3);
+  }
+  .project-summary {
+    max-width: 58ch;
+    font-size: var(--text-small);
+    line-height: var(--lh-body);
+    color: var(--text-2);
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    margin-block-start: var(--space-s);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    color: var(--text-3);
+  }
+  .project-stack-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .stack-item:not(:last-child)::after {
+    content: "/";
+    margin-inline-start: 0.6rem;
+    color: var(--line-strong);
+  }
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    margin-block-start: var(--space-s);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+  }
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent-hi);
+  }
+
+  /* A span, never a link: no pointer affordance. */
+  .project-private {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    color: var(--text-3);
+    cursor: default;
+  }
+  .project-notes {
+    margin-block-start: var(--space-s);
+    border-block-start: var(--hair);
+    padding-block-start: var(--space-2xs);
+  }
+  .project-notes summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+  .project-notes summary::marker {
+    content: "";
+  }
+  .project-notes summary::-webkit-details-marker {
+    display: none;
+  }
+  .project-notes summary::before {
+    content: "\25B8";
+    display: inline-block;
+    margin-inline-end: var(--space-2xs);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .project-notes[open] summary::before {
+    transform: rotate(90deg);
+  }
+  .project-notes-body {
+    max-width: var(--measure);
+    padding-block: var(--space-xs);
+    font-size: var(--text-small);
+    color: var(--text-2);
+  }
+
+  /* ---------- Timeline (education) ------------------------ */
+  .timeline {
+    border-block-start: var(--hair);
+  }
+  .timeline-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-block: var(--space-m);
+    border-block-end: var(--hair);
+  }
+  .timeline-when {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .timeline-title {
+    margin-block-end: var(--space-3xs);
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: var(--lh-heading);
+  }
+  .timeline-meta {
+    margin-block-end: var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    color: var(--text-2);
+  }
+  .timeline-body {
+    max-width: 58ch;
+    font-size: var(--text-small);
+    color: var(--text-2);
+  }
+  @media (min-width: 48rem) {
+    .timeline-entry {
+      grid-template-columns: 5rem minmax(0, 1fr);
+      column-gap: var(--space-m);
+    }
+    .timeline-when {
+      grid-column: 1;
+    }
+    .timeline-title,
+    .timeline-meta,
+    .timeline-body {
+      grid-column: 2;
+    }
+  }
+
+  /* ---------- Contact ------------------------------------- */
+  .contact {
+    max-width: var(--measure);
+  }
+  .contact-note {
+    max-width: 58ch;
+    margin-block-end: var(--space-m);
+    font-size: var(--text-small);
+    color: var(--text-2);
+  }
+
+  /* Placeholders must read as unfilled data, not as links, and
+     the markup keeps them non-interactive spans. */
+  .placeholder {
+    color: var(--text-3);
+    border-block-end: 1px dotted var(--line-strong);
+  }
+  .ph-marker {
+    display: inline-block;
+    margin-inline-start: 0.4em;
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--violet);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--violet);
+  }
+
+  /* ---------- Footer / colophon --------------------------- */
+  .site-footer {
+    padding-block: var(--space-l);
+    border-block-start: var(--hair);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+    color: var(--text-3);
+  }
+  .colophon {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  .colophon-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+  .to-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    color: var(--text-2);
+  }
+  @media (min-width: 30rem) {
+    .colophon-row {
+      grid-template-columns: 6rem minmax(0, 1fr);
+      column-gap: var(--space-s);
+      align-items: baseline;
+    }
+  }
+
+  /* ---------- Reveal motion ------------------------------- */
+  /* html.js is added by a tiny inline script in the document head,
+     so content is never hidden when JavaScript is unavailable. */
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  html.js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-3) var(--ease-out) calc(var(--i, 0) * 60ms),
+      transform var(--dur-3) var(--ease-out) calc(var(--i, 0) * 60ms);
+  }
+}
