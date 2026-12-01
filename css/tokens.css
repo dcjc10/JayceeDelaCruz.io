@@ -38,7 +38,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* ---------- Type scale ----------------------------------- */
-  --text-display: clamp(2.75rem, 1.4rem + 5.4vw, 6rem);
+  --text-display: clamp(2.4rem, 1.4rem + 5.4vw, 6rem);
   --text-h1: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
   --text-h2: clamp(1.5rem, 1.25rem + 1.25vw, 2.25rem);
   --text-h3: clamp(1.1875rem, 1.1rem + 0.45vw, 1.5rem);

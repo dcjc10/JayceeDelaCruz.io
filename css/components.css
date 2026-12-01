@@ -4,6 +4,45 @@
    ============================================================ */
 @layer components {
 
+  /* ---------- Hero ---------------------------------------- */
+  .display {
+    margin-block-end: var(--space-m);
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 500;
+    line-height: var(--lh-display);
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+  }
+  /* Running copy in the hero sits quieter than the lede. */
+  .section--hero .content > p {
+    max-width: var(--measure);
+    margin-block-end: var(--space-s);
+    color: var(--text-2);
+  }
+  /* Running copy: readable measure, and adjacent paragraphs must not
+     fuse into one block. */
+  .content > p {
+    max-width: var(--measure);
+  }
+  .content > p + p {
+    margin-block-start: var(--space-s);
+  }
+  /* The lede is the one display-italic voice on the page. Both
+     selectors carry a class so this beats the generic rule above. */
+  .section--hero .content > .hero-lede {
+    max-width: 40ch;
+    margin-block-end: var(--space-m);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.1rem + 0.9vw, 1.75rem);
+    font-style: italic;
+    line-height: 1.32;
+    color: var(--text);
+  }
+  .section--hero .spec {
+    margin-block-end: var(--space-m);
+  }
+
   /* ---------- Skip link ------------------------------------ */
   .skip {
     position: fixed;
@@ -56,12 +95,20 @@
     color: var(--text-3);
   }
   .nav {
-    margin-inline-start: auto;
+    flex: 1 1 100%;
   }
   .nav-list {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem var(--space-m);
+  }
+  /* From 48rem the header is wide enough to hold the brand and the
+     five nav items on one line without either shrinking. */
+  @media (min-width: 48rem) {
+    .nav {
+      flex: 0 0 auto;
+      margin-inline-start: auto;
+    }
   }
   .nav-link {
     position: relative;
@@ -106,6 +153,13 @@
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-3);
+  }
+  /* The rail carries the index at 64rem+, so the inline copy is
+     redundant there and would print the number twice. */
+  @media (min-width: 64rem) {
+    .section-index {
+      display: none;
+    }
   }
   .section-title {
     margin-block-end: var(--space-xs);
@@ -201,6 +255,11 @@
     font-size: var(--text-h3);
     line-height: var(--lh-heading);
   }
+  /* The group heading already draws the top hairline, so the list
+     beneath it must not draw a second one. */
+  .ledger-list {
+    border-block-start: 0;
+  }
   .ledger-row {
     display: grid;
     grid-template-columns: 1fr;
@@ -252,13 +311,8 @@
   }
 
   /* Two full-width entries read as editorial rows, not a card
-     grid. The optional modifier splits them at 64rem. */
-  @media (min-width: 64rem) {
-    .project-grid--two {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--space-xl);
-    }
-  }
+     grid. Add a two-column modifier here if a third project ever
+     justifies it. */
   .project-card {
     position: relative;
     padding-block: var(--space-xl);
@@ -328,14 +382,6 @@
     font-family: var(--font-mono);
     font-size: var(--text-label);
     line-height: var(--lh-label);
-    color: var(--text-3);
-  }
-  .project-stack-label {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    line-height: var(--lh-label);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
     color: var(--text-3);
   }
   .stack-item:not(:last-child)::after {
