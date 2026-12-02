@@ -63,11 +63,40 @@
     transform: translateY(0);
   }
 
+  /* ---------- Read progress -------------------------------- */
+  /* A 2px functional cue above the sticky header (z 100) and below the
+     skip link (z 200). Never intercepts pointer or focus. */
+  .read-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 2px;
+    z-index: 150;
+    pointer-events: none;
+    background-color: transparent;
+  }
+  .read-progress-bar {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background-color: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+  }
+
   /* ---------- Header --------------------------------------- */
+  /* Sticky and fully opaque: scrolling content must never show through.
+     The condensed state changes only border colour and opacity, so the
+     header height — and therefore the content below it — never moves. */
   .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: var(--z-header);
+    background-color: var(--canvas);
     border-block-end: var(--hair);
+    transition:
+      background-color var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out);
   }
   .header-inner {
     display: flex;
@@ -76,6 +105,9 @@
     justify-content: space-between;
     gap: var(--space-2xs) var(--space-m);
     padding-block: var(--space-s);
+  }
+  .site-header.is-scrolled {
+    border-block-end-color: var(--line-strong);
   }
   .brand {
     display: flex;
@@ -93,8 +125,13 @@
     line-height: var(--lh-label);
     letter-spacing: var(--tracking-mono);
     color: var(--text-3);
+    transition: opacity var(--dur-2) var(--ease-out);
+  }
+  .site-header.is-scrolled .brand-handle {
+    opacity: 0.55;
   }
   .nav {
+    position: relative;
     flex: 1 1 100%;
   }
   .nav-list {
@@ -134,6 +171,37 @@
     bottom: 0.55rem;
     height: 1px;
     background-color: var(--accent);
+  }
+
+  /* The sliding marker is a reading-position cue, not decoration: it tracks
+     the same functional state as aria-current. js/modules/progress.js moves
+     it with layout geometry; until a position is measured, or without JS,
+     the static ::after underline above remains the marker. Position still
+     updates under reduced motion — only the transitions are removed at the
+     end of this file. */
+  .nav-marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--accent);
+    pointer-events: none;
+    opacity: 0;
+    transform-origin: 0 0;
+  }
+  .nav-marker[data-active="true"] {
+    opacity: 1;
+  }
+  .nav-marker.is-ready {
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      width var(--dur-2) var(--ease-out),
+      opacity var(--dur-2) var(--ease-out);
+  }
+  /* Only replace the per-link underline once JS has measured a position. */
+  html.has-marker .nav-link[aria-current="location"]::after {
+    display: none;
   }
 
   /* ---------- Section head -------------------------------- */
@@ -281,6 +349,14 @@
     font-size: var(--text-label);
     color: var(--accent-hi);
     white-space: nowrap;
+    transition:
+      color var(--dur-2) var(--ease-out),
+      text-decoration-color var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
+  }
+  .ledger-proof:hover,
+  .ledger-proof:focus-visible {
+    transform: translateX(2px);
   }
   .ledger-legend {
     display: grid;
@@ -317,6 +393,15 @@
     position: relative;
     padding-block: var(--space-xl);
     border-block-end: var(--hair);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out);
+  }
+  /* A paper lift, not a card float: 2px and a slightly stronger rule. */
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
   }
   .project-card-head {
     display: flex;
@@ -402,6 +487,14 @@
     align-items: center;
     min-height: 44px;
     color: var(--accent-hi);
+    transition:
+      color var(--dur-2) var(--ease-out),
+      text-decoration-color var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
+  }
+  .project-link:hover,
+  .project-link:focus-visible {
+    transform: translateX(2px);
   }
 
   /* A span, never a link: no pointer affordance. */
@@ -559,6 +652,14 @@
     font-family: var(--font-mono);
     font-size: var(--text-label);
     color: var(--text-2);
+    transition:
+      color var(--dur-2) var(--ease-out),
+      text-decoration-color var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out);
+  }
+  .to-top:hover,
+  .to-top:focus-visible {
+    transform: translateX(2px);
   }
   @media (min-width: 30rem) {
     .colophon-row {
@@ -568,18 +669,71 @@
     }
   }
 
-  /* ---------- Reveal motion ------------------------------- */
-  /* html.js is added by a tiny inline script in the document head,
-     so content is never hidden when JavaScript is unavailable. */
-  html.js [data-reveal] {
+  /* ---------- Motion contract ------------------------------ */
+  /* Two systems share [data-reveal], never at the same time.
+     - html.js:not(.has-motion): the CSS-only fallback. The inline
+       head script adds .js, so content is hidden only when JS is
+       available; `.is-visible` transitions it in. No GSAP means no
+       has-motion, so this remains the visible path.
+     - html.has-motion: GSAP + ScrollTrigger own inline opacity,
+       transform, visibility and clip-path. These rules guarantee
+       the underlying content is visible, so a cleared inline style
+       or a finished tween can never leave a gap.
+     Reduced motion and print remove the hiding rules entirely. */
+  html.js:not(.has-motion) [data-reveal] {
     opacity: 0;
     transform: translateY(14px);
   }
-  html.js [data-reveal].is-visible {
+  html.js:not(.has-motion) [data-reveal].is-visible {
     opacity: 1;
     transform: none;
     transition:
       opacity var(--dur-3) var(--ease-out) calc(var(--i, 0) * 60ms),
       transform var(--dur-3) var(--ease-out) calc(var(--i, 0) * 60ms);
+  }
+  html.has-motion [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  /* The visibility contract above also resets transform on reveal
+     targets, so the card lift needs a slightly stronger selector
+     once GSAP has cleared its inline transform. The fallback pair
+     does the same for the CSS-only `.is-visible` path. */
+  html.has-motion .project-card:hover,
+  html.has-motion .project-card:focus-within,
+  html.js:not(.has-motion) .project-card[data-reveal].is-visible:hover,
+  html.js:not(.has-motion) .project-card[data-reveal].is-visible:focus-within {
+    transform: translateY(-2px);
+  }
+
+  /* Motion is feedback, not decoration: these nudges are 2px and
+     respect the duration tokens. Outlines stay instant. */
+  @media (prefers-reduced-motion: reduce) {
+    .ledger-proof,
+    .project-link,
+    .to-top,
+    .project-card {
+      transition: none;
+    }
+    .ledger-proof:hover,
+    .ledger-proof:focus-visible,
+    .project-link:hover,
+    .project-link:focus-visible,
+    .to-top:hover,
+    .to-top:focus-visible,
+    .project-card:hover,
+    .project-card:focus-within {
+      transform: none;
+    }
+    /* The header condensation, nav marker and read bar are functional
+       reading-position cues, so they stay enabled: their positions update
+       instantly instead of animating. */
+    .site-header,
+    .brand-handle,
+    .nav-marker,
+    .nav-marker.is-ready,
+    .read-progress-bar {
+      transition: none;
+    }
   }
 }

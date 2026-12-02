@@ -34,6 +34,8 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Keep anchor targets clear of the sticky header. */
+    scroll-padding-top: 4.75rem;
   }
   body {
     margin: 0;
@@ -123,9 +125,29 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
-    [data-reveal] {
+    [data-reveal],
+    .ledger-title,
+    .ledger-row,
+    .ledger-legend,
+    .timeline-entry,
+    .notes,
+    .contact .spec-row,
+    .brand,
+    .nav-link,
+    #hero .rail-label,
+    #hero .display,
+    .hero-lede,
+    #hero .content > p,
+    #hero .spec-row,
+    #hero .project-link {
       opacity: 1 !important;
       transform: none !important;
+      visibility: visible !important;
+    }
+    .section-title,
+    #hero .display {
+      clip-path: none !important;
+      -webkit-clip-path: none !important;
     }
   }
 }

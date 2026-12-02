@@ -8,6 +8,32 @@
     [data-reveal] {
       opacity: 1 !important;
       transform: none !important;
+      visibility: visible !important;
+    }
+    /* The motion module also moves these non-data-reveal targets; a
+       print made mid-reveal must not inherit their inline hiding. */
+    .ledger-title,
+    .ledger-row,
+    .ledger-legend,
+    .timeline-entry,
+    .notes,
+    .contact .spec-row,
+    .brand,
+    .nav-link,
+    #hero .rail-label,
+    #hero .display,
+    .hero-lede,
+    #hero .content > p,
+    #hero .spec-row,
+    #hero .project-link {
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
+    }
+    .section-title,
+    #hero .display {
+      clip-path: none !important;
+      -webkit-clip-path: none !important;
     }
     * {
       background: transparent !important;
@@ -28,6 +54,14 @@
     .to-top,
     .project-notes summary {
       display: none !important;
+    }
+    /* Reading-position cues are screen-only. */
+    .read-progress,
+    .nav-marker {
+      display: none !important;
+    }
+    .site-header {
+      position: static !important;
     }
     a {
       text-decoration: underline;

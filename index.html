@@ -40,6 +40,7 @@
   </script>
 </head>
 <body id="top">
+  <div class="read-progress" aria-hidden="true"><span class="read-progress-bar"></span></div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -49,6 +50,7 @@
         <span class="brand-handle" aria-hidden="true">dcjc10</span>
       </a>
       <nav class="nav" aria-label="Primary">
+        <span class="nav-marker" aria-hidden="true"></span>
         <ul class="nav-list">
           <li><a class="nav-link" href="#projects">work</a></li>
           <li><a class="nav-link" href="#about">about</a></li>
@@ -73,7 +75,7 @@
             <div class="spec-row"><dt class="spec-key">focus</dt><dd class="spec-value">Full-stack web development</dd></div>
             <div class="spec-row"><dt class="spec-key">school</dt><dd class="spec-value">Pampanga State University</dd></div>
             <div class="spec-row"><dt class="spec-key">github</dt><dd class="spec-value"><a href="https://github.com/dcjc10" target="_blank" rel="noopener noreferrer me">github.com/dcjc10<span class="sr-only"> (opens in a new tab)</span></a></dd></div>
-            <div class="spec-row"><dt class="spec-key">site</dt><dd class="spec-value">Hand-written HTML, CSS and JavaScript · no build step</dd></div>
+            <div class="spec-row"><dt class="spec-key">site</dt><dd class="spec-value">HTML and CSS written by hand · GSAP motion · no build step</dd></div>
           </dl>
           <nav aria-label="Featured projects">
             <ul class="project-links">
@@ -145,11 +147,11 @@
                 </div>
                 <div class="ledger-row">
                   <dt class="ledger-tool">HTML5 &amp; CSS3</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Hand-authored, no framework <a class="ledger-proof" href="#project-this-site">→ 04.2</a></dd>
+                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Markup, layout and styling, no framework <a class="ledger-proof" href="#project-this-site">→ 04.2</a></dd>
                 </div>
                 <div class="ledger-row">
                   <dt class="ledger-tool">Vanilla JavaScript</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Scroll reveal and navigation state, no dependencies <a class="ledger-proof" href="#project-this-site">→ 04.2</a></dd>
+                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Scroll reveal, navigation state and GSAP motion, no build step <a class="ledger-proof" href="#project-this-site">→ 04.2</a></dd>
                 </div>
               </dl>
             </div>
@@ -265,7 +267,7 @@
               </div>
               <h3 class="project-title" id="project-this-site">This site</h3>
               <p class="project-role">Portfolio · hand-written</p>
-              <p class="project-summary">The page you are reading: hand-written HTML, five stylesheets and three small scripts, with no framework, no build step and no third-party JavaScript. Content is authored in the markup, so it stays readable with JavaScript disabled. Body text is set at 16.25:1 contrast, and every motion has a reduced-motion counterpart.</p>
+              <p class="project-summary">The page you are reading: HTML and CSS written by hand, a few small scripts, and GSAP with ScrollTrigger for the motion. Everything is served statically from GitHub Pages — no framework, no build step, no analytics. Content is authored in the markup, so it stays readable with JavaScript disabled, and every animation has a reduced-motion counterpart.</p>
               <ul class="stack">
                 <li class="stack-item">HTML5</li>
                 <li class="stack-item">CSS3</li>
@@ -274,7 +276,7 @@
               <details class="project-notes">
                 <summary>Architecture notes</summary>
                 <div class="project-notes-body">
-                  <p>The design system is split into tokens, base, layout, components and print, ordered with cascade layers. Behaviour is three deferred scripts that only annotate state: reveal, scrollspy and a new-tab hint. There is no data fetch, so the page renders its full content without JavaScript.</p>
+                  <p>The design system is split into tokens, base, layout, components and print, ordered with cascade layers. Behaviour lives in small deferred modules that only annotate state: motion, scrollspy, reading progress and a new-tab hint. There is no data fetch, so the page renders its full content without JavaScript.</p>
                 </div>
               </details>
               <ul class="project-links">
@@ -311,8 +313,8 @@
             <li class="timeline-entry">
               <p class="timeline-when">this site</p>
               <h3 class="timeline-title">This portfolio</h3>
-              <p class="timeline-meta">Hand-written, published</p>
-              <p class="timeline-body">Rebuilt as semantic HTML, modular CSS and vanilla JavaScript on GitHub Pages, with no framework and no build step.</p>
+              <p class="timeline-meta">Published on GitHub Pages</p>
+              <p class="timeline-body">Rebuilt as semantic HTML, modular CSS and small vanilla JavaScript modules, with GSAP and ScrollTrigger vendored in for the motion. No framework, no build step.</p>
             </li>
           </ol>
         </div>
@@ -343,9 +345,9 @@
   <footer class="site-footer" id="colophon">
     <div class="container">
       <div class="colophon">
-        <div class="colophon-row"><span>built with</span><span>Hand-written HTML, CSS and JavaScript</span></div>
+        <div class="colophon-row"><span>built with</span><span>HTML, CSS, JavaScript and GSAP</span></div>
         <div class="colophon-row"><span>hosting</span><span>GitHub Pages</span></div>
-        <div class="colophon-row"><span>tracking</span><span>None, and no third-party scripts</span></div>
+        <div class="colophon-row"><span>tracking</span><span>None. No analytics; GSAP is served from this repo</span></div>
         <div class="colophon-row"><span>source</span><span><a href="https://github.com/dcjc10/JayceeDelaCruz.io" target="_blank" rel="noopener noreferrer">github.com/dcjc10/JayceeDelaCruz.io<span class="sr-only"> (opens in a new tab)</span></a></span></div>
       </div>
       <p>© <span id="year">2026</span> Jaycee Dela Cruz</p>
@@ -353,8 +355,11 @@
     </div>
   </footer>
 
-  <script defer src="js/modules/reveal.js"></script>
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="js/modules/motion.js"></script>
   <script defer src="js/modules/nav.js"></script>
+  <script defer src="js/modules/progress.js"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>
