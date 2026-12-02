@@ -522,6 +522,58 @@
     line-height: var(--lh-body);
     color: var(--text-2);
   }
+  /* The three algorithms, read as a spec list rather than chips.
+     Rules only: no fills, no shadows, no radii. */
+  .algo-list {
+    margin-block-start: var(--space-m);
+    display: grid;
+    gap: 0;
+    border-block-start: var(--hair);
+  }
+  .algo-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3xs);
+    padding-block: var(--space-s);
+    border-block-end: var(--hair);
+  }
+  .algo-name {
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--text);
+    line-height: var(--lh-label);
+  }
+  .algo-index {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    color: var(--accent-hi);
+    margin-inline-end: var(--space-2xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .algo-desc {
+    margin: 0;
+    max-width: 34ch;
+    font-size: var(--text-small);
+    line-height: var(--lh-body);
+    color: var(--text-2);
+  }
+  /* Wide enough for the three algorithms to sit side by side; the
+     vertical rules continue the page's editorial column dividers. */
+  @media (min-width: 64rem) {
+    .algo-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 var(--space-m);
+    }
+    .algo-item {
+      padding-inline-start: var(--space-m);
+      border-inline-start: var(--hair);
+    }
+    .algo-item:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
   .stack {
     display: flex;
     flex-wrap: wrap;

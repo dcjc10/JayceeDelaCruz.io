@@ -1,9 +1,10 @@
 # JayceeDelaCruz.io
 
 A single-page, static developer portfolio for **Jaycee Dela Cruz** (`dcjc10`),
-a full-stack TypeScript developer. Hand-authored markup in `index.html`, a
-five-file stylesheet system in `css/`, and small behaviour modules in `js/` —
-no framework, no build step, no tracking — served by GitHub Pages.
+a full-stack development student at Pampanga State University. Hand-authored
+markup in `index.html`, a five-file stylesheet system in `css/`, and small
+behaviour modules in `js/` — no framework, no build step, no tracking — served
+by GitHub Pages.
 
 **Live:** https://dcjc10.github.io/JayceeDelaCruz.io/
 
@@ -16,7 +17,8 @@ no framework, no build step, no tracking — served by GitHub Pages.
   infrastructure, developer tools) tagged thesis / this site / studying, with
   proof links back to the projects.
 - **Projects** — CapMatch and this site, each a full-width card with stack
-  chips, architecture notes and links.
+  chips, architecture notes and links; CapMatch also carries a three-up
+  highlight of the algorithms behind its matching.
 - **Education timeline** — an ordered timeline: university, CapMatch, and this
   portfolio.
 - **Contact** — GitHub, email, LinkedIn and CapMatch rows.
@@ -34,9 +36,8 @@ summary, stack and links.
 `data.js` and `data/` are legacy content files from the earlier build.
 `index.html` does not load either one, so edits there do not affect the page.
 
-- **Email and LinkedIn:** both are still placeholders in the contact rows —
-  `you@example.com` and `add profile URL`, each tagged `PLACEHOLDER`. Replace
-  the text and drop the marker when the real details exist.
+- **Email:** the contact row uses `delacruzjaycee28@gmail.com`. LinkedIn is not
+  listed; add a row when a profile URL exists.
 - **Footer year:** set by `js/modules/nav.js`, with `2026` as the static
   fallback.
 - **Preview:** open `index.html` directly in a browser; it works from
