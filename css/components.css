@@ -43,25 +43,23 @@
       background-clip: text;
       color: transparent;
       text-shadow: 0 0 24px rgba(255, 255, 255, 0.3);
-      animation: hero-sheen 8s var(--ease-inout) infinite;
+      animation: hero-sheen 7s var(--ease-inout) infinite alternate;
     }
   }
-  /* One glint per cycle: the highlight crosses the name in the first
-     third, then rests off-canvas so the effect reads as a polish, not
-     a progress bar. Both endpoints are solid base ink, so the loop seam
-     is invisible. */
+  /* The highlight drifts across the name and back, so the metal is
+     always moving somewhere on the glyphs instead of sitting still for
+     most of a cycle. Alternating (rather than looping one way) keeps the
+     ends off-canvas and removes the hard jump at the wrap point. */
   @keyframes hero-sheen {
-    0%   { background-position: 100% 50%; }
-    30%  { background-position: 0% 50%; }
-    100% { background-position: 0% 50%; }
+    from { background-position: 100% 50%; }
+    to   { background-position: 0% 50%; }
   }
-  /* A clean, solid name for reduced-motion readers. */
+  /* Reduced motion freezes the sheen mid-name rather than deleting it:
+     the metal still reads, it just does not travel. */
   @media (prefers-reduced-motion: reduce) {
     .display--sheen {
       animation: none;
-      background-image: none;
-      color: var(--text);
-      text-shadow: none;
+      background-position: 57% 50%;
     }
   }
   /* High-contrast modes drop background images, so restore the ink. */
