@@ -54,11 +54,10 @@
       <nav class="nav" aria-label="Primary">
         <span class="nav-marker" aria-hidden="true"></span>
         <ul class="nav-list">
-          <li><a class="nav-link" href="#projects">work</a></li>
-          <li><a class="nav-link" href="#about">about</a></li>
+          <li><a class="nav-link" href="#work">work</a></li>
           <li><a class="nav-link" href="#skills">skills</a></li>
           <li><a class="nav-link" href="#education">education</a></li>
-          <li><a class="nav-link" href="#contact">contact</a></li>
+          <li><a class="nav-link" href="#about">about</a></li>
         </ul>
       </nav>
     </div>
@@ -84,162 +83,20 @@
             <ul class="project-links">
               <li><a class="project-link" href="#project-capmatch">CapMatch</a></li>
               <li><a class="project-link" href="#project-this-site">This site</a></li>
-              <li><a class="project-link" href="#projects">All work</a></li>
+              <li><a class="project-link" href="#work">All work</a></li>
             </ul>
           </nav>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section" aria-labelledby="about-title">
+    <section id="work" class="section" aria-labelledby="work-title">
       <div class="container grid">
-        <p class="rail-label" aria-hidden="true">02 / about</p>
+        <p class="rail-label" aria-hidden="true">02 / work</p>
         <div class="content">
           <div class="section-head" data-reveal>
             <span class="section-index">02</span>
-            <h2 id="about-title" class="section-title">About</h2>
-          </div>
-          <p>I'm studying at Pampanga State University, where my thesis became CapMatch. It started with a real problem in the department: capstone groups had no repeatable way to find an adviser, and advisers had no clear view of their own load. The thesis is building the boring, correct version of that.</p>
-          <p>I work in TypeScript across the client and a typed backend, and I care most about the unglamorous parts — permissions enforced where the data lives, tests around the scoring maths, and screens that explain their own numbers. This site stays hand-written so I keep an honest grip on the platform underneath the frameworks.</p>
-          <p>AI is part of how I work now. CapMatch and this site were built with opencode in the loop: I direct it, review what it writes, and test the result. I'm still early in that practice, so I keep one rule — I should be able to explain anything I ship, and the maths behind it should hold up when someone asks.</p>
-          <aside class="notes" aria-label="At a glance">
-            <dl class="spec spec--compact">
-              <div class="spec-row"><dt class="spec-key">currently</dt><dd class="spec-value">Building CapMatch, an adviser-matching and title-recommendation system, as a thesis</dd></div>
-              <div class="spec-row"><dt class="spec-key">studying</dt><dd class="spec-value">Pampanga State University</dd></div>
-              <div class="spec-row"><dt class="spec-key">workflow</dt><dd class="spec-value">opencode and AI agents, directed and reviewed by hand</dd></div>
-              <div class="spec-row"><dt class="spec-key">focus</dt><dd class="spec-value">Full-stack development, backend engineering, software architecture</dd></div>
-            </dl>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="container grid">
-        <p class="rail-label" aria-hidden="true">03 / skills</p>
-        <div class="content">
-          <div class="section-head" data-reveal>
-            <span class="section-index">03</span>
-            <h2 id="skills-title" class="section-title">Technical skills</h2>
-            <p class="section-note">This is an evidence list, not a rating. Each row says where the work happened, so a claim can be checked rather than taken on trust.</p>
-          </div>
-
-          <div class="ledger-legend">
-            <p><span class="tag tag--thesis">thesis</span> used to build CapMatch</p>
-            <p><span class="tag tag--site">this site</span> used to build the page you are on</p>
-            <p><span class="tag tag--studying">studying</span> learning, with no project evidence yet</p>
-          </div>
-
-          <div class="ledger">
-            <div class="ledger-group">
-              <h3 class="ledger-title">Frontend</h3>
-              <dl class="spec ledger-list">
-                <div class="ledger-row">
-                  <dt class="ledger-tool">TypeScript</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Domain model and component interfaces in CapMatch <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">React 19</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Student, adviser and admin interfaces <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">TanStack Router</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Route structure across three roles <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Tailwind CSS</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Layout and styling in CapMatch <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">HTML5 &amp; CSS3</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Markup, layout and styling, no framework <a class="ledger-proof" href="#project-this-site">→ 04.2</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Vanilla JavaScript</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Scroll reveal, navigation state and GSAP motion, no build step <a class="ledger-proof" href="#project-this-site">→ 04.2</a></dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="ledger-group">
-              <h3 class="ledger-title">Backend</h3>
-              <dl class="spec ledger-list">
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Convex functions &amp; mutations</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Queries and mutations behind adviser scoring and queues <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Clerk authentication</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Session and role boundary for three user types <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Matching algorithms</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Cosine similarity, GPA fit and capacity load balancing, weighted 70/15/15 <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="ledger-group">
-              <h3 class="ledger-title">Database</h3>
-              <dl class="spec ledger-list">
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Convex document schema &amp; query design</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Groups, advisers and capacity, modelled for match queries <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="ledger-group">
-              <h3 class="ledger-title">Infrastructure &amp; Cloud</h3>
-              <dl class="spec ledger-list">
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Vercel</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Deployment for CapMatch <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">GitHub Pages</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Static hosting for this portfolio <a class="ledger-proof" href="#project-this-site">→ 04.2</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Git &amp; GitHub</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Version control and project history <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-              </dl>
-            </div>
-
-            <div class="ledger-group">
-              <h3 class="ledger-title">Developer Tools</h3>
-              <dl class="spec ledger-list">
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Vitest</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Tests around the adviser scoring maths <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Browser DevTools &amp; accessibility inspection</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Contrast and focus checks <a class="ledger-proof" href="#project-this-site">→ 04.2</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">Agentic coding workflows</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> CapMatch and this portfolio built with opencode, then reviewed and tested by hand <a class="ledger-proof" href="#project-capmatch">→ 04.1</a></dd>
-                </div>
-                <div class="ledger-row">
-                  <dt class="ledger-tool">AI-assisted engineering discipline</dt>
-                  <dd class="ledger-evidence"><span class="tag tag--studying">studying</span> Learning to direct, review and verify agent output; no formal training yet</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="container grid">
-        <p class="rail-label" aria-hidden="true">04 / projects</p>
-        <div class="content">
-          <div class="section-head" data-reveal>
-            <span class="section-index">04</span>
-            <h2 id="projects-title" class="section-title">Projects</h2>
+            <h2 id="work-title" class="section-title">Work</h2>
             <p class="section-note">Two projects, both in progress. CapMatch's source is private — I'm happy to walk through it on request.</p>
           </div>
 
@@ -315,13 +172,132 @@
       </div>
     </section>
 
-    <section id="education" class="section" aria-labelledby="education-title">
+    <section id="skills" class="section" aria-labelledby="skills-title">
       <div class="container grid">
-        <p class="rail-label" aria-hidden="true">05 / education</p>
+        <p class="rail-label" aria-hidden="true">03 / skills</p>
         <div class="content">
           <div class="section-head" data-reveal>
-            <span class="section-index">05</span>
-            <h2 id="education-title" class="section-title">Education &amp; development</h2>
+            <span class="section-index">03</span>
+            <h2 id="skills-title" class="section-title">Skills</h2>
+            <p class="section-note">This is an evidence list, not a rating. Each row says where the work happened, so a claim can be checked rather than taken on trust.</p>
+          </div>
+
+          <div class="ledger-legend">
+            <p><span class="tag tag--thesis">thesis</span> used to build CapMatch</p>
+            <p><span class="tag tag--site">this site</span> used to build the page you are on</p>
+            <p><span class="tag tag--studying">studying</span> learning, with no project evidence yet</p>
+          </div>
+
+          <div class="ledger">
+            <div class="ledger-group">
+              <h3 class="ledger-title">Frontend</h3>
+              <dl class="spec ledger-list">
+                <div class="ledger-row">
+                  <dt class="ledger-tool">TypeScript</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Domain model and component interfaces in CapMatch <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">React 19</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Student, adviser and admin interfaces <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">TanStack Router</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Route structure across three roles <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Tailwind CSS</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Layout and styling in CapMatch <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">HTML5 &amp; CSS3</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Markup, layout and styling, no framework <a class="ledger-proof" href="#project-this-site">→ 02.2</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Vanilla JavaScript</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Scroll reveal, navigation state and GSAP motion, no build step <a class="ledger-proof" href="#project-this-site">→ 02.2</a></dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="ledger-group">
+              <h3 class="ledger-title">Backend</h3>
+              <dl class="spec ledger-list">
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Convex functions &amp; mutations</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Queries and mutations behind adviser scoring and queues <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Clerk authentication</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Session and role boundary for three user types <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Matching algorithms</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Cosine similarity, GPA fit and capacity load balancing, weighted 70/15/15 <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="ledger-group">
+              <h3 class="ledger-title">Database</h3>
+              <dl class="spec ledger-list">
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Convex document schema &amp; query design</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Groups, advisers and capacity, modelled for match queries <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="ledger-group">
+              <h3 class="ledger-title">Infrastructure &amp; Cloud</h3>
+              <dl class="spec ledger-list">
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Vercel</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Deployment for CapMatch <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">GitHub Pages</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Static hosting for this portfolio <a class="ledger-proof" href="#project-this-site">→ 02.2</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Git &amp; GitHub</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Version control and project history <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="ledger-group">
+              <h3 class="ledger-title">Developer Tools</h3>
+              <dl class="spec ledger-list">
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Vitest</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> Tests around the adviser scoring maths <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Browser DevTools &amp; accessibility inspection</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--site">this site</span> Contrast and focus checks <a class="ledger-proof" href="#project-this-site">→ 02.2</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">Agentic coding workflows</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--thesis">thesis</span> CapMatch and this portfolio built with opencode, then reviewed and tested by hand <a class="ledger-proof" href="#project-capmatch">→ 02.1</a></dd>
+                </div>
+                <div class="ledger-row">
+                  <dt class="ledger-tool">AI-assisted engineering discipline</dt>
+                  <dd class="ledger-evidence"><span class="tag tag--studying">studying</span> Learning to direct, review and verify agent output; no formal training yet</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-title">
+      <div class="container grid">
+        <p class="rail-label" aria-hidden="true">04 / education</p>
+        <div class="content">
+          <div class="section-head" data-reveal>
+            <span class="section-index">04</span>
+            <h2 id="education-title" class="section-title">Education</h2>
           </div>
 
           <ol class="timeline">
@@ -348,14 +324,26 @@
       </div>
     </section>
 
-    <section id="contact" class="section" aria-labelledby="contact-title">
+    <section id="about" class="section" aria-labelledby="about-title">
       <div class="container grid">
-        <p class="rail-label" aria-hidden="true">06 / contact</p>
+        <p class="rail-label" aria-hidden="true">05 / about</p>
         <div class="content">
           <div class="section-head" data-reveal>
-            <span class="section-index">06</span>
-            <h2 id="contact-title" class="section-title">Contact</h2>
+            <span class="section-index">05</span>
+            <h2 id="about-title" class="section-title">About</h2>
           </div>
+          <p>I'm studying at Pampanga State University, where my thesis became CapMatch. It started with a real problem in the department: capstone groups had no repeatable way to find an adviser, and advisers had no clear view of their own load. The thesis is building the boring, correct version of that.</p>
+          <p>I work in TypeScript across the client and a typed backend, and I care most about the unglamorous parts — permissions enforced where the data lives, tests around the scoring maths, and screens that explain their own numbers. This site stays hand-written so I keep an honest grip on the platform underneath the frameworks.</p>
+          <p>AI is part of how I work now. CapMatch and this site were built with opencode in the loop: I direct it, review what it writes, and test the result. I'm still early in that practice, so I keep one rule — I should be able to explain anything I ship, and the maths behind it should hold up when someone asks.</p>
+          <aside class="notes" aria-label="At a glance">
+            <dl class="spec spec--compact">
+              <div class="spec-row"><dt class="spec-key">currently</dt><dd class="spec-value">Building CapMatch, an adviser-matching and title-recommendation system, as a thesis</dd></div>
+              <div class="spec-row"><dt class="spec-key">studying</dt><dd class="spec-value">Pampanga State University</dd></div>
+              <div class="spec-row"><dt class="spec-key">workflow</dt><dd class="spec-value">opencode and AI agents, directed and reviewed by hand</dd></div>
+              <div class="spec-row"><dt class="spec-key">focus</dt><dd class="spec-value">Full-stack development, backend engineering, software architecture</dd></div>
+            </dl>
+          </aside>
+          <h3 class="ledger-title">Contact</h3>
           <p class="contact-note">Email or GitHub both reach me. CapMatch is running if you want to try it, and I'm happy to walk through the source on a call.</p>
           <dl class="spec contact">
             <div class="spec-row"><dt class="spec-key">github</dt><dd class="spec-value"><a href="https://github.com/dcjc10" target="_blank" rel="noopener noreferrer me">github.com/dcjc10<span class="sr-only"> (opens in a new tab)</span></a></dd></div>

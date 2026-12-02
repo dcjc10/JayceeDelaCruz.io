@@ -12,23 +12,23 @@ by GitHub Pages.
 
 - **Hero** — the name, lede, a compact spec list and jump links to the two
   featured projects.
-- **About** — thesis and CapMatch prose, plus an at-a-glance spec list.
+- **Work** — CapMatch and this site cards, each full-width with stack chips,
+  architecture notes and links; CapMatch also carries a three-up highlight of
+  the algorithms behind its matching.
 - **Skills ledger** — grouped evidence lists (frontend, backend, database,
   infrastructure, developer tools) tagged thesis / this site / studying, with
   proof links back to the projects.
-- **Projects** — CapMatch and this site, each a full-width card with stack
-  chips, architecture notes and links; CapMatch also carries a three-up
-  highlight of the algorithms behind its matching.
 - **Education timeline** — an ordered timeline: university, CapMatch, and this
   portfolio.
-- **Contact** — GitHub, email, LinkedIn and CapMatch rows.
+- **About** — thesis and CapMatch prose, an at-a-glance spec list, and the
+  contact rows (GitHub, email and CapMatch) folded into the end of the section.
 - **Colophon** — the footer's build, hosting, tracking and source rows, plus
   the current year.
 
 ## Editing content
 
 All copy lives in `index.html`; nothing is fetched at runtime. Projects are
-`<article class="project-card">` blocks in the Projects section, and the skills
+`<article class="project-card">` blocks in the Work section, and the skills
 ledger is a set of grouped `<dl>` lists — edit them in place. To add a project,
 copy an existing card, give its heading a unique `id`, and update the title,
 summary, stack and links.
@@ -36,8 +36,8 @@ summary, stack and links.
 `data.js` and `data/` are legacy content files from the earlier build.
 `index.html` does not load either one, so edits there do not affect the page.
 
-- **Email:** the contact row uses `delacruzjaycee28@gmail.com`. LinkedIn is not
-  listed; add a row when a profile URL exists.
+- **Email:** the contact rows inside About use `delacruzjaycee28@gmail.com`.
+  LinkedIn is not listed; add a row when a profile URL exists.
 - **Footer year:** set by `js/modules/nav.js`, with `2026` as the static
   fallback.
 - **Preview:** open `index.html` directly in a browser; it works from
