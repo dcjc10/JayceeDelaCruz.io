@@ -75,17 +75,17 @@ no CDN at runtime and no build step.
 - **No layout shift:** only `transform`, `opacity` and `clip-path` animate, plus
   the marker's own width on an absolutely positioned element. Header height is
   constant, so nothing below it moves while scrolling.
-- **Reduced motion:** `prefers-reduced-motion: reduce` disables the entrance and
-  scroll animations and shows content immediately; the reading-position cues
-  still update, but their transitions are removed so motion is never animated.
+- **Motion preference:** motion always plays, including when the OS reports
+  `prefers-reduced-motion: reduce`; the entrance, scroll reveals and hero sheen
+  are never suppressed.
 - **Failure paths:** without JavaScript the content is always visible; if GSAP
   fails to load, the CSS fallback reveals the content.
 
 ## Updating GSAP
 
 Replace both files in `js/vendor/`, bump the version note in
-`js/vendor/README.md`, then test reduced-motion and keyboard navigation before
-committing.
+`js/vendor/README.md`, then test the entrance, scroll reveals and keyboard
+navigation before committing.
 
 ## Notes
 

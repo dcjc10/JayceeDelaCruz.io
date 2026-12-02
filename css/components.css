@@ -61,14 +61,7 @@
     from { background-position: 100% 50%; }
     to   { background-position: 0% 50%; }
   }
-  /* Reduced motion freezes the sheen mid-name rather than deleting it:
-     the metal still reads, it just does not travel. */
-  @media (prefers-reduced-motion: reduce) {
-    .display--sheen {
-      animation: none;
-      background-position: 57% 50%;
-    }
-  }
+
   /* High-contrast modes drop background images, so restore the ink. */
   @media (forced-colors: active) {
     .display--sheen {
@@ -239,9 +232,8 @@
   /* The sliding marker is a reading-position cue, not decoration: it tracks
      the same functional state as aria-current. js/modules/progress.js moves
      it with layout geometry; until a position is measured, or without JS,
-     the static ::after underline above remains the marker. Position still
-     updates under reduced motion — only the transitions are removed at the
-     end of this file. */
+     the static ::after underline above remains the marker. The transition
+     smooths each measured move. */
   .nav-marker {
     position: absolute;
     top: 0;
@@ -794,7 +786,8 @@
        transform, visibility and clip-path. These rules guarantee
        the underlying content is visible, so a cleared inline style
        or a finished tween can never leave a gap.
-     Reduced motion and print remove the hiding rules entirely. */
+     Reduced motion: motion always plays, so no override removes these
+     states. Print removes the hiding rules entirely. */
   html.js:not(.has-motion) [data-reveal] {
     opacity: 0;
     transform: translateY(14px);
@@ -819,36 +812,5 @@
   html.js:not(.has-motion) .project-card[data-reveal].is-visible:hover,
   html.js:not(.has-motion) .project-card[data-reveal].is-visible:focus-within {
     transform: translateY(-2px);
-  }
-
-  /* Motion is feedback, not decoration: these nudges are 2px and
-     respect the duration tokens. Outlines stay instant. */
-  @media (prefers-reduced-motion: reduce) {
-    .ledger-proof,
-    .project-link,
-    .to-top,
-    .project-card {
-      transition: none;
-    }
-    .ledger-proof:hover,
-    .ledger-proof:focus-visible,
-    .project-link:hover,
-    .project-link:focus-visible,
-    .to-top:hover,
-    .to-top:focus-visible,
-    .project-card:hover,
-    .project-card:focus-within {
-      transform: none;
-    }
-    /* The header condensation, nav marker and read bar are functional
-       reading-position cues, so they stay enabled: their positions update
-       instantly instead of animating. */
-    .site-header,
-    .brand-handle,
-    .nav-marker,
-    .nav-marker.is-ready,
-    .read-progress-bar {
-      transition: none;
-    }
   }
 }

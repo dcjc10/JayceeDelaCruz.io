@@ -6,10 +6,11 @@
 // runtime.
 //
 // Contract:
-// - With GSAP available and motion allowed, GSAP owns inline opacity,
-//   transform, visibility and clip-path while `html.has-motion` is present.
-// - Without GSAP, with reduced motion, or after an error, revealAll() clears
-//   those inline styles and falls back to the CSS-only `.is-visible` path.
+// - With GSAP available, GSAP owns inline opacity, transform, visibility and
+//   clip-path while `html.has-motion` is present. Motion always plays, even
+//   when the OS reports `prefers-reduced-motion: reduce`.
+// - Without GSAP, or after an error, revealAll() clears those inline styles
+//   and falls back to the CSS-only `.is-visible` path.
 // - Content is never hidden permanently: every target is either triggered or
 //   explicitly revealed.
 (function () {
@@ -21,14 +22,6 @@
 
   function logError(label, err) {
     if (window.console && console.error) console.error("[motion] " + label + " failed:", err);
-  }
-
-  function reducedMotion() {
-    try {
-      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    } catch (err) {
-      return false;
-    }
   }
 
   function isRendered(node) {
@@ -470,13 +463,10 @@
   }
 
   function init() {
-    var reduce = false;
-    try { reduce = reducedMotion(); } catch (err) { reduce = false; }
-
     var gsap = window.gsap;
     var ScrollTrigger = window.ScrollTrigger;
 
-    if (reduce || !gsap || !ScrollTrigger) {
+    if (!gsap || !ScrollTrigger) {
       revealAll();
       return;
     }

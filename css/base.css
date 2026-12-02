@@ -111,43 +111,4 @@
   samp {
     font-family: var(--font-mono);
   }
-
-  /* ---------- Reduced motion ------------------------------- */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-    [data-reveal],
-    .ledger-title,
-    .ledger-row,
-    .ledger-legend,
-    .timeline-entry,
-    .notes,
-    .contact .spec-row,
-    .brand,
-    .nav-link,
-    #hero .rail-label,
-    #hero .display,
-    .hero-lede,
-    #hero .content > p,
-    #hero .spec-row,
-    #hero .project-link {
-      opacity: 1 !important;
-      transform: none !important;
-      visibility: visible !important;
-    }
-    .section-title,
-    #hero .display {
-      clip-path: none !important;
-      -webkit-clip-path: none !important;
-    }
-  }
 }

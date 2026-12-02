@@ -35,5 +35,4 @@ code; this repository only vendors it.
 3. Update the version at the top of this file and the upstream URLs.
 4. Run `node --check js/vendor/gsap.min.js` and
    `node --check js/vendor/ScrollTrigger.min.js` to confirm both files parsed.
-5. Exercise the hero entrance, a scroll reveal and the reduced-motion path
-   before committing.
+5. Exercise the hero entrance and a scroll reveal before committing.
