@@ -42,6 +42,13 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      /* The display line-height is under 1, so the J and y descend past
+         the line box. With the glyphs transparent and the gradient
+         clipped to the box, that overhang would be cut off. Extend the
+         bottom of the box to cover it, then take the same amount back
+         out of the margin so nothing below shifts. */
+      padding-block-end: 0.22em;
+      margin-block-end: calc(var(--space-m) - 0.22em);
       text-shadow: 0 0 24px rgba(255, 255, 255, 0.3);
       animation: hero-sheen 7s var(--ease-inout) infinite alternate;
     }
