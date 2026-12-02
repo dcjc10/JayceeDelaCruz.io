@@ -14,6 +14,64 @@
     letter-spacing: var(--tracking-display);
     text-wrap: balance;
   }
+  /* The hero name alone carries a slow polished-metal sheen. It is a
+     modifier so the brand, footer and 404 type stay plain ink. The
+     gradient is clipped to the glyphs and revealed with `color:
+     transparent`; deliberately not -webkit-text-fill-color, which the
+     print layer cannot override.
+     The base sits a shade under --text and the glint is framed by two
+     cool shoulders: a white highlight on full-brightness ink has
+     almost no contrast to travel across, so the metal needs a slightly
+     silver ground and a darker edge to read as a specular sweep. */
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .display--sheen {
+      background-image: linear-gradient(
+        90deg,
+        #DDE0E5 0%,
+        #DDE0E5 34%,
+        #9AA1AC 43%,
+        #FFFFFF 47%,
+        #FFFFFF 53%,
+        #9AA1AC 57%,
+        #DDE0E5 60%,
+        #DDE0E5 100%
+      );
+      background-size: 250% 100%;
+      background-position: 100% 50%;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 24px rgba(255, 255, 255, 0.3);
+      animation: hero-sheen 8s var(--ease-inout) infinite;
+    }
+  }
+  /* One glint per cycle: the highlight crosses the name in the first
+     third, then rests off-canvas so the effect reads as a polish, not
+     a progress bar. Both endpoints are solid base ink, so the loop seam
+     is invisible. */
+  @keyframes hero-sheen {
+    0%   { background-position: 100% 50%; }
+    30%  { background-position: 0% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  /* A clean, solid name for reduced-motion readers. */
+  @media (prefers-reduced-motion: reduce) {
+    .display--sheen {
+      animation: none;
+      background-image: none;
+      color: var(--text);
+      text-shadow: none;
+    }
+  }
+  /* High-contrast modes drop background images, so restore the ink. */
+  @media (forced-colors: active) {
+    .display--sheen {
+      background: none;
+      color: CanvasText;
+      text-shadow: none;
+    }
+  }
   /* Running copy in the hero sits quieter than the lede. */
   .section--hero .content > p {
     max-width: var(--measure);
