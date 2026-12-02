@@ -56,7 +56,6 @@
       display: none !important;
     }
     /* Reading-position cues are screen-only. */
-    .read-progress,
     .nav-marker {
       display: none !important;
     }

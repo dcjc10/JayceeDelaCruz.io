@@ -119,27 +119,6 @@
     transform: translateY(0);
   }
 
-  /* ---------- Read progress -------------------------------- */
-  /* A 2px functional cue above the sticky header (z 100) and below the
-     skip link (z 200). Never intercepts pointer or focus. */
-  .read-progress {
-    position: fixed;
-    inset-block-start: 0;
-    inset-inline: 0;
-    height: 2px;
-    z-index: 150;
-    pointer-events: none;
-    background-color: transparent;
-  }
-  .read-progress-bar {
-    display: block;
-    height: 100%;
-    width: 100%;
-    background-color: var(--accent);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-  }
-
   /* ---------- Header --------------------------------------- */
   /* Sticky and fully opaque: scrolling content must never show through.
      The condensed state changes only border colour and opacity, so the

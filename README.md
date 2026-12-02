@@ -68,10 +68,9 @@ no CDN at runtime and no build step.
   staggered and run once; a `clip-path` ink-wipe on section titles; row reveals
   for the ledger, timeline and contact; and project-card reveals.
 - **Reading position:** a sticky header that marks its scrolled state with a
-  stronger rule and dimmed handle, a nav underline that slides to the
-  `aria-current` link, and a 2px progress rule across the top of the viewport.
-  These cues are owned by `js/modules/progress.js`, which uses layout geometry
-  and plain scroll maths, so they keep working without GSAP.
+  stronger rule and dimmed handle, and a nav underline that slides to the
+  `aria-current` link. These cues are owned by `js/modules/progress.js`, which
+  uses layout geometry and plain scroll maths, so they keep working without GSAP.
 - **No layout shift:** only `transform`, `opacity` and `clip-path` animate, plus
   the marker's own width on an absolutely positioned element. Header height is
   constant, so nothing below it moves while scrolling.

@@ -1,8 +1,8 @@
 // js/modules/progress.js
 //
-// Reading-position cues: the header's condensed state, the sliding nav
-// marker and the top reading-progress bar. All three only annotate state
-// that is already authored in index.html; nothing is rendered here.
+// Reading-position cues: the header's condensed state and the sliding nav
+// marker. Both only annotate state that is already authored in index.html;
+// nothing is rendered here.
 //
 // This module is deliberately independent of GSAP: it uses layout geometry
 // (offsetLeft/offsetTop, which ignore in-flight transforms) and plain scroll
@@ -169,49 +169,9 @@
     }
   }
 
-  // Scale the top bar with document scroll. Only scrollTop, scrollHeight and
-  // innerHeight are read, and only once per frame.
-  function initReadProgress() {
-    var bar = document.querySelector(".read-progress-bar");
-    if (!bar) return;
-
-    var queued = false;
-
-    function root() {
-      return document.scrollingElement || document.documentElement;
-    }
-
-    function update() {
-      queued = false;
-      try {
-        var el = root();
-        if (!el) return;
-        var max = Math.max(1, el.scrollHeight - window.innerHeight);
-        var p = el.scrollTop / max;
-        if (!(p >= 0)) p = 0; // also catches NaN
-        if (p > 1) p = 1;
-        bar.style.transform = "scaleX(" + p + ")";
-      } catch (err) {
-        logError("read progress", err);
-      }
-    }
-
-    function onScroll() {
-      if (queued) return;
-      queued = true;
-      schedule(update);
-    }
-
-    try { bar.style.transformOrigin = "0 50%"; } catch (err) { /* CSS already sets it */ }
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-  }
-
   function init() {
     try { initHeader(); } catch (err) { logError("header", err); }
     try { initMarker(); } catch (err) { logError("marker", err); }
-    try { initReadProgress(); } catch (err) { logError("read progress block", err); }
   }
 
   window.PortfolioModules = window.PortfolioModules || {};
