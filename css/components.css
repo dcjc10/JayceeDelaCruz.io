@@ -446,6 +446,7 @@
      justifies it. */
   .project-card {
     position: relative;
+    isolation: isolate;
     padding-block: var(--space-xl);
     border-block-end: var(--hair);
     transition:
@@ -457,6 +458,39 @@
   .project-card:focus-within {
     transform: translateY(-2px);
     border-color: var(--line-strong);
+  }
+  /* A faint diagonal specular band that sweeps across the surface on
+     hover. Shared with the algorithm blocks below so both read as the
+     same tactile material. `z-index: -1` keeps it under the copy while
+     `isolation` stops it escaping behind the page. */
+  .project-card::after,
+  .algo-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(
+      112deg,
+      transparent 38%,
+      rgba(233, 234, 236, 0.05) 46%,
+      rgba(233, 234, 236, 0.1) 50%,
+      rgba(233, 234, 236, 0.05) 54%,
+      transparent 62%
+    );
+    background-size: 220% 100%;
+    background-position: 130% 0;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      background-position var(--dur-4) var(--ease-out),
+      opacity var(--dur-2) var(--ease-out);
+  }
+  .project-card:hover::after,
+  .project-card:focus-within::after,
+  .algo-item:hover::after,
+  .algo-item:focus-within::after {
+    background-position: -30% 0;
+    opacity: 1;
   }
   .project-card-head {
     display: flex;
@@ -523,11 +557,21 @@
     border-block-start: var(--hair);
   }
   .algo-item {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3xs);
     padding-block: var(--space-s);
     border-block-end: var(--hair);
+    transition:
+      transform var(--dur-2) var(--ease-out),
+      border-color var(--dur-2) var(--ease-out);
+  }
+  .algo-item:hover,
+  .algo-item:focus-within {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
   }
   .algo-name {
     font-family: var(--font-sans);
