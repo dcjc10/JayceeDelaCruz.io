@@ -18,8 +18,10 @@ and the prompt accepts the same commands plus `open <project>`, `clear`,
 dossier window with tabs and pages that each fit the frame, so no part of the
 portfolio requires scrolling.
 
-`whoami` is the opening view. `about` and the project rows open dossiers;
-`#/about`, `#/projects/capmatch` and `#/projects/retrorepo` are shareable.
+`whoami` is the opening view. Rebooting or clearing the session returns to it,
+so the viewer always lands on the identity view. `about` and the project rows
+open dossiers; `#/about`, `#/projects/capmatch` and `#/projects/retrorepo` are
+shareable.
 
 ## This directory is generated
 
