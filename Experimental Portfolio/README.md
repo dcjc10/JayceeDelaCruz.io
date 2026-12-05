@@ -1,12 +1,25 @@
 # Experimental portfolio build
 
-A static build of the new portfolio design, published inside the existing
+A static build of the one-screen portfolio, published inside the existing
 `JayceeDelaCruz.io` project site so it can be seen online before it replaces
 anything.
 
 - **Preview URL:** <https://dcjc10.github.io/JayceeDelaCruz.io/Experimental%20Portfolio/>
-- **Source:** `dcjc10/RetroRepo.io`, branch `feat/industrial-retro-portfolio`
+- **Source:** `dcjc10/RetroRepo.io`, branch `one-screen-terminal`
 - **Status:** experiment. The site at the repository root is unchanged.
+
+## What this build is
+
+One fixed screen containing one terminal. The page never scrolls: the six
+commands in the deck (`whoami`, `projects`, `stack`, `timeline`, `contact`,
+`help`) replace the console output, older output collapses to clickable rows,
+and the prompt accepts the same commands plus `open <project>`, `clear`,
+`boot`, `date`, `pwd` and a few in-character failures. Long copy opens in a
+dossier window with tabs and pages that each fit the frame, so no part of the
+portfolio requires scrolling.
+
+`whoami` is the opening view. `about` and the project rows open dossiers;
+`#/about`, `#/projects/capmatch` and `#/projects/retrorepo` are shareable.
 
 ## This directory is generated
 
@@ -36,10 +49,18 @@ resolves to this folder's `index.html`:
 ```text
 /Experimental%20Portfolio/#/projects/capmatch
 /Experimental%20Portfolio/#/projects/retrorepo
+/Experimental%20Portfolio/#/about
 ```
 
 The production build in RetroRepo.io uses clean URLs, because there the
 repository root *is* the app and `dist/404.html` handles deep links.
+
+## Verifying it
+
+From the RetroRepo.io checkout, `npm run qa` drives local Chrome across nine
+viewports and fails if the page or a dossier content box ever scrolls. The
+preview build can be smoke-tested by serving this folder at the base path above
+and loading `#/projects/capmatch`.
 
 ## Removing it
 
