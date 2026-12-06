@@ -5,7 +5,7 @@ A static build of the one-screen portfolio, published inside the existing
 anything.
 
 - **Preview URL:** <https://dcjc10.github.io/JayceeDelaCruz.io/Experimental%20Portfolio/>
-- **Source:** `dcjc10/RetroRepo.io`, branch `one-screen-terminal`
+- **Source:** `dcjc10/RetroRepo.io`, branch `main`
 - **Status:** experiment. The site at the repository root is unchanged.
 
 ## What this build is
